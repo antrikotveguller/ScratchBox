@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://extensions.turbowarp.org blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://trampoline.turbowarp.org https://projects.scratch.mit.edu https://assets.scratch.mit.edu https://cdn.jsdelivr.net https://extensions.turbowarp.org data: blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ScratchBox — Scratch &amp; TurboWarp → HTML Studio</title>
+<title>ScratchBox</title>
 <meta name="description" content="Scratch &amp; TurboWarp to HTML5 offline studio and packager.">
 <meta property="og:title" content="ScratchBox">
 <meta property="og:description" content="Scratch &amp; TurboWarp to HTML5 offline studio and packager.">
@@ -22,10 +22,10 @@
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/styles.css">
 </head>
-<body data-theme="console" data-power="on">
+<body data-theme="console" data-power="off">
 
 <div class="console-shell-wrap">
-  <div class="console-chassis">
+  <div class="console-chassis" id="consoleRoot">
     <i class="console-screw tl" aria-hidden="true"></i>
     <i class="console-screw tr" aria-hidden="true"></i>
     <i class="console-screw bl" aria-hidden="true"></i>
@@ -43,7 +43,7 @@
   <div class="brand">
     <div>
       <h1 data-i18n="appTitle">ScratchBox</h1>
-      <small data-i18n="appSubtitle">Scratch &amp; TurboWarp → HTML Studio • 1920×1080 Full HD • Çevrimdışı Paketleyici</small>
+      <small data-i18n="appSubtitle">Arif Kılıç tarafından oluşturuldu</small>
     </div>
   </div>
 
@@ -61,6 +61,12 @@
       <a class="social-ico-btn gh" href="https://github.com/antrikotveguller" target="_blank" rel="noopener noreferrer" title="GitHub — antrikotveguller" aria-label="GitHub">
         <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
       </a>
+      <a class="social-ico-btn li" href="https://www.linkedin.com/in/antrikotveguller/" target="_blank" rel="noopener noreferrer" title="LinkedIn — antrikotveguller" aria-label="LinkedIn">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="social-ico-btn lb" href="https://letterboxd.com/antrikotvegul/" target="_blank" rel="noopener noreferrer" title="Letterboxd — antrikotvegul" aria-label="Letterboxd">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.2" cy="12" r="4"/><circle cx="12" cy="12" r="4" fill-opacity="0.65"/><circle cx="18.8" cy="12" r="4"/></svg>
+      </a>
     </div>
 
     <button class="btn btn-sm btn-primary pwa-install-btn" id="btnInstallPwa" type="button" hidden>
@@ -73,6 +79,10 @@
     </button>
     <button class="btn btn-sm" id="btnImportCfg" title="Ayarları JSON Yükle" aria-label="Ayarları JSON Yükle" data-i18n-title="importCfgTitle">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button class="btn btn-sm console-fs-btn" id="btnConsoleFs" type="button" aria-pressed="false" title="Konsolu Tam Ekran Aç" aria-label="Konsolu Tam Ekran Aç" data-i18n-title="consoleFsEnter">
+      <svg class="ico ico-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      <svg class="ico ico-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
     </button>
     <input type="file" id="cfgFileInput" accept=".json" hidden>
   </div>
@@ -564,6 +574,26 @@
             <span>github.com/antrikotveguller</span>
           </div>
         </a>
+
+        <a class="social-card" href="https://www.linkedin.com/in/antrikotveguller/" target="_blank" rel="noopener noreferrer">
+          <div class="social-badge li">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          </div>
+          <div>
+            <strong>LinkedIn</strong>
+            <span>linkedin.com/in/antrikotveguller</span>
+          </div>
+        </a>
+
+        <a class="social-card" href="https://letterboxd.com/antrikotvegul/" target="_blank" rel="noopener noreferrer">
+          <div class="social-badge lb">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.2" cy="12" r="4"/><circle cx="12" cy="12" r="4" fill-opacity="0.65"/><circle cx="18.8" cy="12" r="4"/></svg>
+          </div>
+          <div>
+            <strong>Letterboxd</strong>
+            <span>letterboxd.com/antrikotvegul</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -595,13 +625,15 @@
         </div>
       </div>
 
-      <div class="preview-box" id="previewBox">
-        <div class="preview-placeholder" id="previewPlaceholder">
-          <div class="ratio-badge" id="previewRatioBadge">480 × 360</div>
-          <h3 class="preview-heading" data-i18n="previewReadyTitle">Önizleme Alanı</h3>
-          <p class="preview-subtext" data-i18n="previewReadyDesc">Bir .sb3/.pmp projesi yükleyin ve "Canlı Test Et" butonuna basın.</p>
+      <div class="preview-stage-wrap">
+        <div class="preview-box" id="previewBox">
+          <div class="preview-placeholder" id="previewPlaceholder">
+            <div class="ratio-badge" id="previewRatioBadge">480 × 360</div>
+            <h3 class="preview-heading" data-i18n="previewReadyTitle">Önizleme Alanı</h3>
+            <p class="preview-subtext" data-i18n="previewReadyDesc">Bir .sb3/.pmp projesi yükleyin ve "Canlı Test Et" butonuna basın.</p>
+          </div>
+          <iframe id="previewIframe" title="ScratchBox Live Preview" allowfullscreen sandbox="allow-scripts allow-pointer-lock allow-forms allow-modals"></iframe>
         </div>
-        <iframe id="previewIframe" title="ScratchBox Live Preview" allowfullscreen sandbox="allow-scripts allow-pointer-lock allow-forms allow-modals"></iframe>
       </div>
 
       <div class="export-actions">
@@ -641,7 +673,6 @@
       <div class="boot-stage">
         <div class="logo-wrap">
           <img src="./icons/boot-logo.png" alt="ScratchBox">
-          <div class="logo-shine" aria-hidden="true"></div>
         </div>
         <div class="boot-loader" aria-hidden="true">
           <div class="boot-loader-fill"></div>
@@ -656,7 +687,7 @@
 </div>
 
     <div class="console-deck">
-      <button class="power-switch" id="btnPowerSwitch" type="button" aria-pressed="true" aria-label="GÜÇ: AÇIK" title="GÜÇ: AÇIK">
+      <button class="power-switch" id="btnPowerSwitch" type="button" aria-pressed="false" aria-label="GÜÇ: KAPALI" title="GÜÇ: KAPALI">
         <span class="power-led-pip" aria-hidden="true"></span>
         <svg class="ico power-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
       </button>
@@ -671,34 +702,6 @@
         <span class="console-dpad-btn down">▼</span>
       </div>
     </div>
-  </div>
-</div>
-
-<footer class="studio-footer">
-  <div>
-    <span data-i18n="footerDev">Geliştirici:</span>
-    <strong class="footer-dev-name">Arif Kılıç &amp; Google AI Studio</strong>
-  </div>
-  <div class="footer-links">
-    <a class="footer-link" href="https://antrikotveguller.itch.io/" target="_blank" rel="noopener noreferrer">
-      <svg class="ico footer-ico-itch" viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 3.7C2.1 4.3 1.07 6.3 1.07 7.45v1.32c0 1.46 1.36 2.74 2.57 2.74 1.47 0 2.69-1.22 2.69-2.66 0 1.44 1.18 2.66 2.65 2.66 1.46 0 2.64-1.22 2.64-2.66 0 1.44 1.24 2.66 2.7 2.66 1.47 0 2.65-1.22 2.65-2.66 0 1.44 1.22 2.66 2.69 2.66 1.21 0 2.57-1.28 2.57-2.74V7.45c0-1.15-1.03-3.15-2.06-3.75-1.93-.21-5.6-.28-8.17-.28-2.57 0-6.24.07-8.17.28zm6.45 9.13c-.93 0-1.73-.44-2.25-1.09-.54.67-1.36 1.09-2.29 1.09-.56 0-1.08-.14-1.54-.38v7.15c0 .93.77 1.69 1.7 1.69h13.6c.93 0 1.7-.76 1.7-1.69v-7.15c-.46.24-.98.38-1.54.38-.93 0-1.75-.42-2.29-1.09-.52.65-1.32 1.09-2.25 1.09-.95 0-1.78-.45-2.3-1.13-.52.68-1.35 1.13-2.3 1.13zm-.47 2.27h2.15v1.96h1.48V15.1h2.15v2.92h-1.48v1.45h-2.82v-1.45H9.11V15.1z"/></svg>
-      <span>itch.io</span>
-    </a>
-    <a class="footer-link" href="https://www.instagram.com/antrikotveguller/" target="_blank" rel="noopener noreferrer">
-      <svg class="ico footer-ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-      <span>Instagram</span>
-    </a>
-    <a class="footer-link" href="https://www.youtube.com/@AntrikotVeGuller" target="_blank" rel="noopener noreferrer">
-      <svg class="ico footer-ico-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-      <span>YouTube</span>
-    </a>
-    <a class="footer-link" href="https://github.com/antrikotveguller" target="_blank" rel="noopener noreferrer">
-      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
-      <span>GitHub</span>
-    </a>
-  </div>
-</footer>
-
 <div class="modal-backdrop" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
   <div class="modal">
     <div class="modal-head">
@@ -761,6 +764,42 @@
 </div>
 
 <div id="toast-wrap" aria-live="polite"></div>
+
+  </div>
+</div>
+
+<footer class="studio-footer">
+  <div>
+    <span data-i18n="footerDev">Geliştirici:</span>
+    <strong class="footer-dev-name">Arif Kılıç &amp; Google AI Studio</strong>
+  </div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://antrikotveguller.itch.io/" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-itch" viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 3.7C2.1 4.3 1.07 6.3 1.07 7.45v1.32c0 1.46 1.36 2.74 2.57 2.74 1.47 0 2.69-1.22 2.69-2.66 0 1.44 1.18 2.66 2.65 2.66 1.46 0 2.64-1.22 2.64-2.66 0 1.44 1.24 2.66 2.7 2.66 1.47 0 2.65-1.22 2.65-2.66 0 1.44 1.22 2.66 2.69 2.66 1.21 0 2.57-1.28 2.57-2.74V7.45c0-1.15-1.03-3.15-2.06-3.75-1.93-.21-5.6-.28-8.17-.28-2.57 0-6.24.07-8.17.28zm6.45 9.13c-.93 0-1.73-.44-2.25-1.09-.54.67-1.36 1.09-2.29 1.09-.56 0-1.08-.14-1.54-.38v7.15c0 .93.77 1.69 1.7 1.69h13.6c.93 0 1.7-.76 1.7-1.69v-7.15c-.46.24-.98.38-1.54.38-.93 0-1.75-.42-2.29-1.09-.52.65-1.32 1.09-2.25 1.09-.95 0-1.78-.45-2.3-1.13-.52.68-1.35 1.13-2.3 1.13zm-.47 2.27h2.15v1.96h1.48V15.1h2.15v2.92h-1.48v1.45h-2.82v-1.45H9.11V15.1z"/></svg>
+      <span>itch.io</span>
+    </a>
+    <a class="footer-link" href="https://www.instagram.com/antrikotveguller/" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <span>Instagram</span>
+    </a>
+    <a class="footer-link" href="https://www.youtube.com/@AntrikotVeGuller" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      <span>YouTube</span>
+    </a>
+    <a class="footer-link" href="https://github.com/antrikotveguller" target="_blank" rel="noopener noreferrer">
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <a class="footer-link" href="https://www.linkedin.com/in/antrikotveguller/" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-li" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+      <span>LinkedIn</span>
+    </a>
+    <a class="footer-link" href="https://letterboxd.com/antrikotvegul/" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-lb" viewBox="0 0 24 24" fill="currentColor"><circle cx="5.2" cy="12" r="4"/><circle cx="12" cy="12" r="4" fill-opacity="0.65"/><circle cx="18.8" cy="12" r="4"/></svg>
+      <span>Letterboxd</span>
+    </a>
+  </div>
+</footer>
 
 <script type="module" src="./js/app.js"></script>
 </body>

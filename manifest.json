@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "ScratchBox — Scratch & TurboWarp → HTML Studio",
+  "name": "ScratchBox",
   "short_name": "ScratchBox",
   "description": "Scratch & TurboWarp to HTML5 offline studio and packager.",
   "start_url": "./",

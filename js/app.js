@@ -630,10 +630,12 @@ function init() {
   window.addEventListener('pagehide', cleanupOnUnload);
 
   ui.generateEmojiFavicon();
+  const consoleFs = initConsoleFullscreen(ui);
   applyLanguage(initialLang, {
     onAfterApply: () => {
       ui.updateMockPreview();
       ui.refreshEngineStatus();
+      consoleFs.syncUI();
     }
   });
   ui.syncResolutionUI();
@@ -681,7 +683,7 @@ function initPowerSwitch() {
   const BOOT_DURATION_MS = 5400;
   const CLOSE_DURATION_MS = 460;
   const lcdStudio = document.querySelector('.studio');
-  let state = 'on'; // 'on' | 'closing' | 'off' | 'booting'
+  let state = 'off'; // 'on' | 'closing' | 'off' | 'booting'
   let bootTimer = null;
   let closeTimer = null;
 
@@ -759,7 +761,7 @@ function initPowerSwitch() {
   });
 
   applyBootLanguage();
-  setPower('on');
+  setPower('off');
 }
 
 function registerServiceWorker() {
@@ -873,6 +875,82 @@ function initPwaFeatures(ui) {
 
   syncInstallButton();
   syncOnlineState();
+}
+
+function initConsoleFullscreen(ui) {
+  const btn = $('btnConsoleFs');
+  const root = $('consoleRoot');
+  const enterIcon = btn?.querySelector('.ico-fs-enter');
+  const exitIcon = btn?.querySelector('.ico-fs-exit');
+
+  const getFullscreenEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const isApiSupported = () => {
+    if (!root) return false;
+    const canRequest = typeof root.requestFullscreen === 'function' || typeof root.webkitRequestFullscreen === 'function';
+    const enabled =
+      document.fullscreenEnabled !== false &&
+      document.webkitFullscreenEnabled !== false;
+    return canRequest && enabled;
+  };
+  const isConsoleFs = () => getFullscreenEl() === root;
+
+  const syncUI = () => {
+    const active = isConsoleFs();
+    document.body.dataset.consoleFs = active ? 'on' : 'off';
+    if (root) root.classList.toggle('is-fullscreen', active);
+    if (!btn) return;
+    const labelKey = active ? 'consoleFsExit' : 'consoleFsEnter';
+    const label = t(labelKey);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.setAttribute('title', label);
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('data-i18n-title', labelKey);
+    if (enterIcon) enterIcon.hidden = active;
+    if (exitIcon) exitIcon.hidden = !active;
+  };
+
+  const exitAnyFullscreen = async () => {
+    if (typeof document.exitFullscreen === 'function') {
+      await document.exitFullscreen();
+    } else if (typeof document.webkitExitFullscreen === 'function') {
+      await document.webkitExitFullscreen();
+    }
+  };
+
+  const enterConsoleFullscreen = async () => {
+    if (typeof root.requestFullscreen === 'function') {
+      await root.requestFullscreen();
+    } else if (typeof root.webkitRequestFullscreen === 'function') {
+      await root.webkitRequestFullscreen();
+    }
+  };
+
+  btn?.addEventListener('click', async () => {
+    if (!isApiSupported()) {
+      ui.showToast(t('msgFsUnsupported'), 'warn');
+      return;
+    }
+    try {
+      if (isConsoleFs()) {
+        await exitAnyFullscreen();
+      } else {
+        if (getFullscreenEl()) {
+          await exitAnyFullscreen();
+        }
+        await enterConsoleFullscreen();
+      }
+    } catch {
+      ui.showToast(t('msgFsError'), 'warn');
+    } finally {
+      syncUI();
+    }
+  });
+
+  document.addEventListener('fullscreenchange', syncUI);
+  document.addEventListener('webkitfullscreenchange', syncUI);
+  syncUI();
+
+  return { syncUI };
 }
 
 if (document.readyState === 'loading') {

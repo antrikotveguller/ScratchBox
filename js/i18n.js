@@ -4,7 +4,7 @@ import { safeGet, safeSet } from './storage.js';
 export const I18N = {
   tr: {
     appTitle: 'ScratchBox',
-    appSubtitle: 'Scratch & TurboWarp → HTML Studio • 1920×1080 Full HD • Çevrimdışı Paketleyici',
+    appSubtitle: 'Arif Kılıç tarafından oluşturuldu',
     tabProject: 'Proje & Analiz',
     tabAppearance: 'Favicon & Görünüm',
     tabStage: 'Sahne & 1920×1080',
@@ -219,11 +219,15 @@ export const I18N = {
     extModeSandboxed: 'Çalışma Modu: Korumalı (iframe sandbox)',
     extModeUnsandboxed: 'Çalışma Modu: Korumasız (Tam Sayfa Erişimi)',
     errEngineIntegrity: 'Motor doğrulama (SHA-384) başarısız oldu; bozuk/güvensiz motor dosyası engellendi.',
-    errMemoryLimit: 'Tarayıcı bellek sınırı aşıldı; daha küçük bir proje veya ZIP dışa aktarma kullanın.'
+    errMemoryLimit: 'Tarayıcı bellek sınırı aşıldı; daha küçük bir proje veya ZIP dışa aktarma kullanın.',
+    consoleFsEnter: 'Konsolu Tam Ekran Aç',
+    consoleFsExit: 'Tam Ekrandan Çık',
+    msgFsUnsupported: 'Bu tarayıcı veya gömülü görünüm tam ekran modunu desteklemiyor.',
+    msgFsError: 'Tam ekran modu başlatılamadı.'
   },
   en: {
     appTitle: 'ScratchBox',
-    appSubtitle: 'Scratch & TurboWarp → HTML Studio • 1920×1080 Full HD • Offline Packager',
+    appSubtitle: 'Created by Arif Kılıç',
     tabProject: 'Project & Inspect',
     tabAppearance: 'Favicon & Style',
     tabStage: 'Stage & 1920×1080',
@@ -438,11 +442,15 @@ export const I18N = {
     extModeSandboxed: 'Sandbox Mode: Isolated (iframe sandbox)',
     extModeUnsandboxed: 'Sandbox Mode: Unsandboxed (Full Page Access)',
     errEngineIntegrity: 'Engine SHA-384 integrity verification failed; corrupted or tampered script was blocked.',
-    errMemoryLimit: 'Browser memory limit exceeded; try a smaller project or Web Package (.ZIP) export.'
+    errMemoryLimit: 'Browser memory limit exceeded; try a smaller project or Web Package (.ZIP) export.',
+    consoleFsEnter: 'Enter Console Fullscreen',
+    consoleFsExit: 'Exit Console Fullscreen',
+    msgFsUnsupported: 'Fullscreen mode is not supported by this browser or embedded frame.',
+    msgFsError: 'Could not enter fullscreen mode.'
   },
   de: {
     appTitle: 'ScratchBox',
-    appSubtitle: 'Scratch & TurboWarp → HTML Studio • Lokal & Online • 1920×1080 Full HD',
+    appSubtitle: 'Erstellt von Arif Kılıç',
     tabProject: 'Projekt & Analyse',
     tabAppearance: 'Favicon & Design',
     tabStage: 'Bühne & 1920×1080',
@@ -657,11 +665,15 @@ export const I18N = {
     extModeSandboxed: 'Modus: Isoliert (iframe-Sandbox)',
     extModeUnsandboxed: 'Modus: Unsandboxed (Voller Seitenzugriff)',
     errEngineIntegrity: 'SHA-384-Integritätsprüfung der Engine fehlgeschlagen; beschädigte oder manipulierte Datei blockiert.',
-    errMemoryLimit: 'Speicherlimit des Browsers überschritten; nutze ein kleineres Projekt oder den ZIP-Export.'
+    errMemoryLimit: 'Speicherlimit des Browsers überschritten; nutze ein kleineres Projekt oder den ZIP-Export.',
+    consoleFsEnter: 'Konsole im Vollbild öffnen',
+    consoleFsExit: 'Vollbild verlassen',
+    msgFsUnsupported: 'Vollbildmodus wird von diesem Browser oder eingebetteten Frame nicht unterstützt.',
+    msgFsError: 'Vollbildmodus konnte nicht gestartet werden.'
   },
   es: {
     appTitle: 'ScratchBox',
-    appSubtitle: 'Scratch & TurboWarp → HTML Studio • Local y Online • 1920×1080 Full HD',
+    appSubtitle: 'Creado por Arif Kılıç',
     tabProject: 'Proyecto',
     tabAppearance: 'Favicon y Estilo',
     tabStage: 'Escenario 1920×1080',
@@ -876,11 +888,15 @@ export const I18N = {
     extModeSandboxed: 'Modo: Aislado (sandbox iframe)',
     extModeUnsandboxed: 'Modo: Unsandboxed (acceso completo)',
     errEngineIntegrity: 'Falló la verificación de integridad SHA-384 del motor; archivo corrupto o alterado bloqueado.',
-    errMemoryLimit: 'Se superó el límite de memoria del navegador; prueba un proyecto más pequeño o exportar como ZIP.'
+    errMemoryLimit: 'Se superó el límite de memoria del navegador; prueba un proyecto más pequeño o exportar como ZIP.',
+    consoleFsEnter: 'Abrir consola en pantalla completa',
+    consoleFsExit: 'Salir de pantalla completa',
+    msgFsUnsupported: 'El modo de pantalla completa no es compatible con este navegador o marco incrustado.',
+    msgFsError: 'No se pudo activar el modo de pantalla completa.'
   },
   fr: {
     appTitle: 'ScratchBox',
-    appSubtitle: 'Scratch & TurboWarp → HTML Studio • Local & En ligne • 1920×1080 Full HD',
+    appSubtitle: 'Créé par Arif Kılıç',
     tabProject: 'Projet',
     tabAppearance: 'Favicon & Style',
     tabStage: 'Scène 1920×1080',
@@ -1095,11 +1111,15 @@ export const I18N = {
     extModeSandboxed: 'Mode : Isolé (bac à sable iframe)',
     extModeUnsandboxed: 'Mode : Unsandboxed (accès complet)',
     errEngineIntegrity: 'Échec de la vérification d’intégrité SHA-384 du moteur ; fichier corrompu ou altéré bloqué.',
-    errMemoryLimit: 'Limite mémoire du navigateur dépassée ; essayez un projet plus léger ou l’export ZIP.'
+    errMemoryLimit: 'Limite mémoire du navigateur dépassée ; essayez un projet plus léger ou l’export ZIP.',
+    consoleFsEnter: 'Ouvrir la console en plein écran',
+    consoleFsExit: 'Quitter le plein écran',
+    msgFsUnsupported: 'Le mode plein écran n’est pas pris en charge par ce navigateur ou ce cadre intégré.',
+    msgFsError: 'Impossible d’activer le mode plein écran.'
   },
   az: {
     appTitle: 'ScratchBox',
-    appSubtitle: 'Scratch & TurboWarp → HTML Studio • Yerli və Onlayn • 1920×1080 Full HD',
+    appSubtitle: 'Arif Kılıç tərəfindən yaradılıb',
     tabProject: 'Layihə & Təhlil',
     tabAppearance: 'Favicon & Görünüş',
     tabStage: 'Səhnə & 1920×1080',
@@ -1314,7 +1334,11 @@ export const I18N = {
     extModeSandboxed: 'Rejim: İzolyasiyalı (iframe sandbox)',
     extModeUnsandboxed: 'Rejim: Unsandboxed (tam səhifə girişi)',
     errEngineIntegrity: 'Mühərrikin SHA-384 bütövlük yoxlaması uğursuz oldu; zədələnmiş və ya dəyişdirilmiş fayl bloklandı.',
-    errMemoryLimit: 'Brauzer yaddaş limiti aşıldı; daha kiçik layihə və ya ZIP ixracını sınayın.'
+    errMemoryLimit: 'Brauzer yaddaş limiti aşıldı; daha kiçik layihə və ya ZIP ixracını sınayın.',
+    consoleFsEnter: 'Konsolu Tam Ekran Aç',
+    consoleFsExit: 'Tam Ekrandan Çıx',
+    msgFsUnsupported: 'Bu brauzer və ya yerləşdirilmiş pəncərə tam ekran rejimini dəstəkləmir.',
+    msgFsError: 'Tam ekran rejimi açıla bilmədi.'
   }
 };
 

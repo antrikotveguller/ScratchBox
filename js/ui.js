@@ -123,7 +123,10 @@ export function createUI(state) {
     const badge = $('previewRatioBadge');
     const box = $('previewBox');
     if (badge) badge.textContent = `${w} × ${h}`;
-    if (box) box.style.aspectRatio = `${w} / ${h}`;
+    if (box) {
+      box.style.aspectRatio = `${w} / ${h}`;
+      box.style.setProperty('--stage-ar', String(w / h));
+    }
     document.querySelectorAll('#resPresets .chip').forEach((ch) => {
       ch.classList.toggle('active', Number(ch.dataset.w) === w && Number(ch.dataset.h) === h);
     });

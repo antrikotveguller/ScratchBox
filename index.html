@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://extensions.turbowarp.org blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://trampoline.turbowarp.org https://projects.scratch.mit.edu https://assets.scratch.mit.edu https://cdn.jsdelivr.net https://extensions.turbowarp.org data: blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScratchBox — Scratch &amp; TurboWarp → HTML Studio</title>
+<meta name="description" content="Scratch &amp; TurboWarp to HTML5 offline studio and packager.">
+<meta property="og:title" content="ScratchBox">
+<meta property="og:description" content="Scratch &amp; TurboWarp to HTML5 offline studio and packager.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16706a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ScratchBox">
+<link rel="manifest" href="./manifest.json">
+<link id="studio-favicon" rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body data-theme="console" data-power="on">
+
+<div class="console-shell-wrap">
+  <div class="console-chassis">
+    <i class="console-screw tl" aria-hidden="true"></i>
+    <i class="console-screw tr" aria-hidden="true"></i>
+    <i class="console-screw bl" aria-hidden="true"></i>
+    <i class="console-screw br" aria-hidden="true"></i>
+
+    <div class="console-cartridge-bar" aria-hidden="true">
+      <div class="console-cartridge">
+        <span class="console-grip"><i></i><i></i><i></i></span>
+        <span>SB-02 • GAME.SB3</span>
+        <span class="console-grip"><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+<header class="topbar">
+  <div class="brand">
+    <div>
+      <h1 data-i18n="appTitle">ScratchBox</h1>
+      <small data-i18n="appSubtitle">Scratch &amp; TurboWarp → HTML Studio • 1920×1080 Full HD • Çevrimdışı Paketleyici</small>
+    </div>
+  </div>
+
+  <div class="top-controls">
+    <div class="social-strip" title="Antrikot Ve Güller">
+      <a class="social-ico-btn itch" href="https://antrikotveguller.itch.io/" target="_blank" rel="noopener noreferrer" title="itch.io — Antrikot Ve Güller" aria-label="itch.io">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 3.7C2.1 4.3 1.07 6.3 1.07 7.45v1.32c0 1.46 1.36 2.74 2.57 2.74 1.47 0 2.69-1.22 2.69-2.66 0 1.44 1.18 2.66 2.65 2.66 1.46 0 2.64-1.22 2.64-2.66 0 1.44 1.24 2.66 2.7 2.66 1.47 0 2.65-1.22 2.65-2.66 0 1.44 1.22 2.66 2.69 2.66 1.21 0 2.57-1.28 2.57-2.74V7.45c0-1.15-1.03-3.15-2.06-3.75-1.93-.21-5.6-.28-8.17-.28-2.57 0-6.24.07-8.17.28zm6.45 9.13c-.93 0-1.73-.44-2.25-1.09-.54.67-1.36 1.09-2.29 1.09-.56 0-1.08-.14-1.54-.38v7.15c0 .93.77 1.69 1.7 1.69h13.6c.93 0 1.7-.76 1.7-1.69v-7.15c-.46.24-.98.38-1.54.38-.93 0-1.75-.42-2.29-1.09-.52.65-1.32 1.09-2.25 1.09-.95 0-1.78-.45-2.3-1.13-.52.68-1.35 1.13-2.3 1.13zm-.47 2.27h2.15v1.96h1.48V15.1h2.15v2.92h-1.48v1.45h-2.82v-1.45H9.11V15.1z"/></svg>
+      </a>
+      <a class="social-ico-btn ig" href="https://www.instagram.com/antrikotveguller/" target="_blank" rel="noopener noreferrer" title="Instagram — @antrikotveguller" aria-label="Instagram">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a class="social-ico-btn yt" href="https://www.youtube.com/@AntrikotVeGuller" target="_blank" rel="noopener noreferrer" title="YouTube — @AntrikotVeGuller" aria-label="YouTube">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      </a>
+      <a class="social-ico-btn gh" href="https://github.com/antrikotveguller" target="_blank" rel="noopener noreferrer" title="GitHub — antrikotveguller" aria-label="GitHub">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+      </a>
+    </div>
+
+    <button class="btn btn-sm btn-primary pwa-install-btn" id="btnInstallPwa" type="button" hidden>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span data-i18n="btnInstallPwa">Uygulamayı Yükle</span>
+    </button>
+
+    <button class="btn btn-sm" id="btnExportCfg" title="Ayarları JSON İndir" aria-label="Ayarları JSON İndir" data-i18n-title="exportCfgTitle">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    </button>
+    <button class="btn btn-sm" id="btnImportCfg" title="Ayarları JSON Yükle" aria-label="Ayarları JSON Yükle" data-i18n-title="importCfgTitle">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <input type="file" id="cfgFileInput" accept=".json" hidden>
+  </div>
+</header>
+
+<div class="console-bezel">
+  <div class="console-bezel-meta" aria-hidden="true">
+    <span class="console-led-row"><i class="console-led-red" id="bezelPowerLed"></i> POWER LED • SCRATCHBOX LCD</span>
+    <span>MODEL CK-02 • 1920×1080 READY</span>
+  </div>
+
+  <div class="console-lcd-viewport">
+    <main class="studio">
+  <section class="card">
+    <div class="console-lcd-strip" aria-hidden="true">
+      <span>SCRATCHBOX STUDIO</span>
+      <span>CK-02 LCD</span>
+      <span>▮▮▮▯</span>
+    </div>
+    <nav class="tabs" id="tabNav" role="tablist" aria-label="Studio Sections">
+      <button class="tab-btn active" id="tab-project" data-tab="project" type="button" role="tab" aria-selected="true" aria-controls="panel-project">
+        <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+        <span data-i18n="tabProject">Proje &amp; Analiz</span>
+      </button>
+      <button class="tab-btn" id="tab-appearance" data-tab="appearance" type="button" role="tab" aria-selected="false" aria-controls="panel-appearance">
+        <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
+        <span data-i18n="tabAppearance">Favicon &amp; Görünüm</span>
+      </button>
+      <button class="tab-btn" id="tab-stage" data-tab="stage" type="button" role="tab" aria-selected="false" aria-controls="panel-stage">
+        <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        <span data-i18n="tabStage">Sahne &amp; 1920×1080</span>
+      </button>
+      <button class="tab-btn" id="tab-engine" data-tab="engine" type="button" role="tab" aria-selected="false" aria-controls="panel-engine">
+        <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span data-i18n="tabEngine">TurboWarp Motoru</span>
+      </button>
+      <button class="tab-btn" id="tab-controls" data-tab="controls" type="button" role="tab" aria-selected="false" aria-controls="panel-controls">
+        <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg></span>
+        <span data-i18n="tabControls">Kontroller &amp; Bulut</span>
+      </button>
+      <button class="tab-btn" id="tab-mobile" data-tab="mobile" type="button" role="tab" aria-selected="false" aria-controls="panel-mobile">
+        <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+        <span data-i18n="tabMobile">Mobil &amp; Gelişmiş</span>
+      </button>
+      <button class="tab-btn" id="tab-about" data-tab="about" type="button" role="tab" aria-selected="false" aria-controls="panel-about">
+        <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+        <span data-i18n="tabAbout">Hakkında</span>
+      </button>
+    </nav>
+
+    <div class="tab-panel active" id="panel-project" role="tabpanel" aria-labelledby="tab-project">
+      <div class="dropzone" id="dropzone" role="button" tabindex="0">
+        <div class="dropzone-ico">
+          <svg class="ico-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3 data-i18n="dropTitle">Scratch / TurboWarp Projesini Buraya Sürükleyin</h3>
+        <p data-i18n="dropDesc">.sb3, .sb2, .sb veya .pmp dosyaları desteklenir (Tamamen cihazınızda işlenir)</p>
+        <input type="file" id="projectFileInput" accept=".sb3,.sb2,.sb,.pmp,.zip" hidden>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sec-title"><span data-i18n="loadFromIdTitle">Veya Scratch Proje ID / URL ile Yükle (Online)</span></div>
+      <div class="remote-row">
+        <input type="text" class="input remote-input" id="projectIdInput" placeholder="Örn: 10128407 veya https://scratch.mit.edu/projects/..." data-i18n-placeholder="remotePlaceholder" aria-label="Scratch Project ID or URL">
+        <button class="btn btn-primary" id="btnLoadRemote" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-i18n="btnLoad">Yükle</span>
+        </button>
+      </div>
+      <small class="remote-hint" data-i18n="remoteHint">Not: Paylaşılmamış (unshared) projeler için bilgisayardan .sb3 dosyası yükleyin.</small>
+
+      <div class="inspector" id="inspectorBox">
+        <div class="sec-title insp-title">
+          <span id="inspName">proje.sb3</span>
+          <button class="btn btn-sm btn-primary" id="btnApplyTw" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span data-i18n="applyTwSettings">TurboWarp Ayarlarını Uygula</span>
+          </button>
+        </div>
+        <small id="inspSize" class="insp-size"></small>
+        <div class="stat-grid">
+          <div class="stat-box"><b id="stRes">480×360</b><span data-i18n="statStage">Sahne</span></div>
+          <div class="stat-box"><b id="stSprites">0</b><span data-i18n="statSprites">Kukla</span></div>
+          <div class="stat-box"><b id="stAssets">0</b><span data-i18n="statAssets">Kostüm/Ses</span></div>
+          <div class="stat-box"><b id="stFps">30</b><span>FPS</span></div>
+        </div>
+        <div id="inspExtBox" class="insp-ext-box"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance">
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgTitle" data-i18n="lblPageTitle">Sayfa Başlığı (&lt;title&gt;)</label>
+          <input type="text" class="input" id="cfgTitle" value="Benim Scratch Oyunum">
+        </div>
+        <div class="field">
+          <label for="cfgDesc" data-i18n="lblMetaDesc">Sayfa Açıklaması (Meta Description)</label>
+          <input type="text" class="input" id="cfgDesc" value="TurboWarp & Scratch HTML5 Oyunu">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title"><span data-i18n="secFavicon">Favicon (Tarayıcı Sekme İkonu)</span></div>
+      <div class="fav-row">
+        <div class="fav-preview-lg"><img id="favPreviewImg" alt="Favicon"></div>
+        <div class="fav-actions">
+          <button class="btn" id="btnUploadFavicon" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span data-i18n="btnUploadFav">Resim Seç (.png/.ico/.svg)</span>
+          </button>
+          <input type="file" id="faviconFileInput" accept="image/*" hidden>
+          <button class="btn" id="btnGenEmojiFav" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5 4.2 1.5 6.1L12 17.8 7.5 21 9 14.9 4 10.7l6.1-1.9z"/></svg>
+            <span data-i18n="btnGenFav">Harf/Sembolden Üret</span>
+          </button>
+          <button class="btn" id="btnClearFavicon" type="button" title="Temizle" aria-label="Temizle" data-i18n-title="clear">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="favEmojiInput" data-i18n="lblFavChar">Harf veya Sembol</label>
+          <input type="text" class="input" id="favEmojiInput" value="A" maxlength="3">
+        </div>
+        <div class="field">
+          <label for="favBgColorTxt" data-i18n="lblFavBg">İkon Arka Planı</label>
+          <div class="color-row">
+            <input type="color" id="favBgColor" value="#ff4c4c" aria-label="Favicon Background Color">
+            <input type="text" class="input" id="favBgColorTxt" value="#ff4c4c">
+          </div>
+        </div>
+        <div class="field">
+          <label for="cfgAccentTxt" data-i18n="lblAccentColor">Vurgu Rengi (Accent)</label>
+          <div class="color-row">
+            <input type="color" id="cfgAccent" value="#ff4c4c" aria-label="Accent Color">
+            <input type="text" class="input" id="cfgAccentTxt" value="#ff4c4c">
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title"><span data-i18n="secBackground">Arka Plan &amp; İmleç</span></div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgBgType" data-i18n="lblBgType">Arka Plan Tipi</label>
+          <select class="input" id="cfgBgType">
+            <option value="solid" data-i18n="optSolid">Düz Renk</option>
+            <option value="gradient" data-i18n="optGradient">Gradyan (Geçişli)</option>
+            <option value="image" data-i18n="optImage">Özel Görsel</option>
+          </select>
+        </div>
+        <div class="field" id="bgColor1Wrap">
+          <label for="cfgBg1Txt" data-i18n="lblBgColor1">Arka Plan Rengi</label>
+          <div class="color-row">
+            <input type="color" id="cfgBg1" value="#000000" aria-label="Background Color 1">
+            <input type="text" class="input" id="cfgBg1Txt" value="#000000">
+          </div>
+        </div>
+        <div class="field" id="bgColor2Wrap">
+          <label for="cfgBg2Txt" data-i18n="lblBgColor2">İkinci Renk (Gradyan)</label>
+          <div class="color-row">
+            <input type="color" id="cfgBg2" value="#1e1b4b" aria-label="Background Color 2">
+            <input type="text" class="input" id="cfgBg2Txt" value="#1e1b4b">
+          </div>
+        </div>
+        <div class="field" id="bgImageWrap">
+          <label data-i18n="lblBgImg">Arka Plan Resmi Yükle</label>
+          <button class="btn" id="btnUploadBg" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span data-i18n="btnChooseImage">Görsel Seç</span>
+          </button>
+          <input type="file" id="bgFileInput" accept="image/*" hidden>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgCursor" data-i18n="lblCursor">Fare İmleci (Cursor)</label>
+          <select class="input" id="cfgCursor">
+            <option value="auto" data-i18n="curAuto">Varsayılan</option>
+            <option value="none" data-i18n="curNone">Gizli (FPS / Nişancı)</option>
+            <option value="crosshair" data-i18n="curCross">Nişangah (Crosshair)</option>
+            <option value="pointer" data-i18n="curPointer">El İşareti</option>
+            <option value="custom" data-i18n="curCustom">Özel İmleç Resmi</option>
+          </select>
+        </div>
+        <div class="field" id="customCursorWrap">
+          <label data-i18n="lblCustomCursor">Özel İmleç (.png/.cur, max 64px)</label>
+          <button class="btn" id="btnUploadCursor" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+            <span data-i18n="btnChooseCursor">İmleç Seç</span>
+          </button>
+          <input type="file" id="cursorFileInput" accept="image/*" hidden>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-stage" role="tabpanel" aria-labelledby="tab-stage">
+      <div class="sec-title"><span data-i18n="secResPresets">Hızlı Çözünürlük Önayarları (TurboWarp &amp; Scratch)</span></div>
+      <div class="preset-chips" id="resPresets">
+        <button class="chip" type="button" data-w="1920" data-h="1080">1920×1080 (Full HD 16:9)</button>
+        <button class="chip" type="button" data-w="1280" data-h="720">1280×720 (HD 16:9)</button>
+        <button class="chip" type="button" data-w="2560" data-h="1440">2560×1440 (2K QHD)</button>
+        <button class="chip active" type="button" data-w="480" data-h="360" data-i18n="presetClassic">480×360 (Klasik Scratch)</button>
+        <button class="chip" type="button" data-w="640" data-h="360" data-i18n="presetWide">640×360 (Geniş Scratch)</button>
+        <button class="chip" type="button" data-w="1080" data-h="1920" data-i18n="presetVertical">1080×1920 (Dikey 9:16)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgWidth" data-i18n="lblWidth">Sahne Genişliği (px)</label>
+          <input type="number" class="input" id="cfgWidth" value="480" min="1" max="7680">
+        </div>
+        <div class="field">
+          <label for="cfgHeight" data-i18n="lblHeight">Sahne Yüksekliği (px)</label>
+          <input type="number" class="input" id="cfgHeight" value="360" min="1" max="4320">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgResizeMode" data-i18n="lblResizeMode">Ekrana Ölçekleme Modu</label>
+          <select class="input" id="cfgResizeMode">
+            <option value="preserve-ratio" data-i18n="resPreserve">En-Boy Oranını Koru (Önerilen)</option>
+            <option value="stretch" data-i18n="resStretch">Ekrana Tam Uzat (Stretch)</option>
+            <option value="dynamic-resize" data-i18n="resDynamic">Dinamik Boyutlandır</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgMaxTexture" data-i18n="lblMaxTex">Maksimum Doku Boyutu (HD Kalite)</label>
+          <select class="input" id="cfgMaxTexture">
+            <option value="2048" data-i18n="texStandard">2048 px (Standart)</option>
+            <option value="4096" selected data-i18n="texRecommended">4096 px (1920×1080 İçin Önerilen)</option>
+            <option value="8192" data-i18n="texUltra">8192 px (Ultra 4K/8K)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-engine" role="tabpanel" aria-labelledby="tab-engine">
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgFps" data-i18n="lblFps">Kare Hızı (FPS) — 0 = VSync</label>
+          <input type="number" class="input" id="cfgFps" value="60" min="0" max="500">
+        </div>
+        <div class="field">
+          <label for="cfgMaxClones" data-i18n="lblMaxClones">Maksimum Klon (İkiz) Sayısı</label>
+          <select class="input" id="cfgMaxClones">
+            <option value="300" data-i18n="clonesClassic">300 (Klasik Scratch)</option>
+            <option value="1000">1000</option>
+            <option value="5000">5000</option>
+            <option value="Infinity" selected data-i18n="clonesUnlimited">Sınırsız (TurboWarp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <div><strong data-i18n="togCompiler">TurboWarp Derleyici (Compiler)</strong><small data-i18n="togCompilerDesc">Projeleri JavaScript'e derleyerek 10-100x daha hızlı çalıştırır</small></div>
+        <label class="switch"><input type="checkbox" id="cfgCompiler" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togInterp">Ara Kare Yumuşatma (Interpolation)</strong><small data-i18n="togInterpDesc">30 FPS blokları bile yüksek Hz monitörlerde akıcı gösterir</small></div>
+        <label class="switch"><input type="checkbox" id="cfgInterpolation"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togHqPen">Yüksek Kaliteli Kalem (High Quality Pen)</strong><small data-i18n="togHqPenDesc">Kalem çizimlerini ekran çözünürlüğünde (1920×1080) keskin çizer</small></div>
+        <label class="switch"><input type="checkbox" id="cfgHqPen" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togTurbo">Turbo Mod</strong><small data-i18n="togTurboDesc">Döngüleri ekran yenilemesini beklemeden olabildiğince hızlı yürütür</small></div>
+        <label class="switch"><input type="checkbox" id="cfgTurbo"><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togFencing">Kukla Ekran Sınırlarını Kaldır (Disable Fencing)</strong><small data-i18n="togFencingDesc">Kuklaların ekran dışına tamamen çıkabilmesine izin verir</small></div>
+        <label class="switch"><input type="checkbox" id="cfgDisableFencing" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togMisc">Çeşitli Sınırları Kaldır (Remove Misc Limits)</strong><small data-i18n="togMiscDesc">Ses efekti, kalem boyutu ve liste uzunluğu sınırlarını kaldırır</small></div>
+        <label class="switch"><input type="checkbox" id="cfgRemoveMisc" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togWarp">Warp Zamanlayıcı (Donma Koruması)</strong><small data-i18n="togWarpDesc">Ekransız özel bloklarda sonsuz döngü olursa tarayıcıyı dondurmaz</small></div>
+        <label class="switch"><input type="checkbox" id="cfgWarpTimer"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-controls" role="tabpanel" aria-labelledby="tab-controls">
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgControlBar" data-i18n="lblCtrlBar">Kontrol Çubuğu Modu</label>
+          <select class="input" id="cfgControlBar">
+            <option value="top" data-i18n="barTop">Üst Sabit Çubuk</option>
+            <option value="hover" data-i18n="barHover">Yüzen (Üzerine Gelince)</option>
+            <option value="hidden" data-i18n="barHidden">Gizli (Saf Tam Ekran Oyun)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgUsername" data-i18n="lblUsername">Oyuncu Kullanıcı Adı (Username)</label>
+          <input type="text" class="input" id="cfgUsername" value="Oyuncu####">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="toggle-row">
+          <div><strong data-i18n="togFlag">Yeşil Bayrak &amp; Durdur</strong></div>
+          <label class="switch"><input type="checkbox" id="cfgShowFlag" checked><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><strong data-i18n="togPause">Duraklatma (Pause) Butonu</strong></div>
+          <label class="switch"><input type="checkbox" id="cfgShowPause" checked><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><strong data-i18n="togFullscreen">Tam Ekran Butonu</strong></div>
+          <label class="switch"><input type="checkbox" id="cfgShowFullscreen" checked><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <div><strong data-i18n="togFpsHud">Canlı FPS Sayacı</strong></div>
+          <label class="switch"><input type="checkbox" id="cfgShowFps"><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title"><span data-i18n="secLoadLaunch">Başlatma &amp; Yükleme Ekranı</span></div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togAutoplay">Otomatik Başlat (Autoplay)</strong><small data-i18n="togAutoplayDesc">Kapalıysa tıklanabilir şık bir başlatma ekranı gösterir</small></div>
+        <label class="switch"><input type="checkbox" id="cfgAutoplay"><span class="slider"></span></label>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgLoadText" data-i18n="lblLoadText">Yükleme Ekranı Metni</label>
+          <input type="text" class="input" id="cfgLoadText" value="Oyun Yükleniyor...">
+        </div>
+        <div class="field">
+          <label data-i18n="lblLoadLogo">Yükleme / Başlatma Logosu</label>
+          <div class="logo-picker-row">
+            <button class="btn flex-1" id="btnUploadLogo" type="button">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span data-i18n="btnLogoPick">Logo / Kapak Seç</span>
+            </button>
+            <button class="btn" id="btnClearLogo" type="button" title="Temizle" aria-label="Temizle" data-i18n-title="clear">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+            <input type="file" id="logoFileInput" accept="image/*" hidden>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title"><span data-i18n="secCloud">Bulut Değişkenleri (Cloud Variables)</span></div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgCloudMode" data-i18n="lblCloudMode">Bulut Sağlayıcısı</label>
+          <select class="input" id="cfgCloudMode">
+            <option value="local" data-i18n="cloudLocal">Yerel Tarayıcı Hafızası (Skor Kaydı İçin İdeal)</option>
+            <option value="turbowarp" data-i18n="cloudTw">TurboWarp Sunucusu (Online Çok Oyunculu)</option>
+            <option value="custom" data-i18n="cloudCustom">Özel WebSocket Sunucusu</option>
+            <option value="none" data-i18n="cloudNone">Kapalı</option>
+          </select>
+          <small class="cloud-local-note" id="cloudLocalNote" data-i18n="cloudLocalPreviewNote">Not: Güvenlik izolasyonu nedeniyle canlı önizlemede yerel bulut kaydı devre dışıdır; indirilen veya yayınlanan HTML'de çalışır.</small>
+        </div>
+        <div class="field" id="cloudWsWrap">
+          <label for="cfgCloudWs">WebSocket URL (wss://...)</label>
+          <input type="text" class="input" id="cfgCloudWs" value="wss://clouddata.turbowarp.org">
+        </div>
+        <div class="field" id="cloudIdWrap">
+          <label for="cfgCloudId" data-i18n="lblCloudId">Proje Oda Kimliği (Cloud ID)</label>
+          <input type="text" class="input" id="cfgCloudId" value="oyun-odasi-1">
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile">
+      <div class="sec-title"><span data-i18n="secTouch">Mobil Sanal Dokunmatik Kontroller</span></div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togTouch">Dokunmatik Kontrol Katmanını Göster</strong><small data-i18n="togTouchDesc">Telefon ve tabletlerde oyun içi sanal D-Pad ve A/B tuşları ekler</small></div>
+        <label class="switch"><input type="checkbox" id="cfgTouchControls"><span class="slider"></span></label>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="cfgDpadKeys" data-i18n="lblDpadMode">Yön Tuşları</label>
+          <select class="input" id="cfgDpadKeys">
+            <option value="arrows" data-i18n="dpadArrows">Ok Tuşları</option>
+            <option value="wasd">W A S D</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cfgTouchA" data-i18n="lblBtnA">A Tuşu Eşlemesi</label>
+          <input type="text" class="input" id="cfgTouchA" value="Space">
+        </div>
+        <div class="field">
+          <label for="cfgTouchB" data-i18n="lblBtnB">B Tuşu Eşlemesi</label>
+          <input type="text" class="input" id="cfgTouchB" value="KeyZ">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title"><span data-i18n="secExt">Özel TurboWarp Eklentileri &amp; Kod Enjeksiyonu</span></div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togUnsandboxed">Korumasız Eklenti Modu (Unsandboxed)</strong><small data-i18n="togUnsandboxedDesc">Gelişmiş TurboWarp eklentilerinin (Fetch, Gamepad vb.) çalışması için yalnızca güvendiğiniz projelerde açın</small></div>
+        <label class="switch"><input type="checkbox" id="cfgUnsandboxed"><span class="slider"></span></label>
+      </div>
+      <div class="field">
+        <label for="cfgExtensions" data-i18n="lblExtUrls">Ek Eklenti URL'leri (Her satıra bir URL)</label>
+        <textarea class="input" id="cfgExtensions" placeholder="https://extensions.turbowarp.org/..."></textarea>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="cfgCustomCss" data-i18n="lblCustomCss">Özel CSS (İsteğe Bağlı)</label>
+          <textarea class="input" id="cfgCustomCss" placeholder="/* Özel stil kuralları */" data-i18n-placeholder="placeholderCustomCss"></textarea>
+        </div>
+        <div class="field">
+          <label for="cfgCustomJs" data-i18n="lblCustomJs">Özel JS (İsteğe Bağlı)</label>
+          <textarea class="input" id="cfgCustomJs" placeholder="// Başlatma sonrası özel JS" data-i18n-placeholder="placeholderCustomJs"></textarea>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title"><span data-i18n="secEngineMgr">Çevrimdışı Motor Yönetimi (Scaffolding v0.4.0)</span></div>
+      <div class="toggle-row">
+        <div><strong data-i18n="togMusic">Müzik Eklentisi Seslerini Dahil Et (+2 MB)</strong><small data-i18n="togMusicDesc">Müzik eklentisinin internetsiz tam çalışması için sesleri içine gömer</small></div>
+        <label class="switch"><input type="checkbox" id="cfgWithMusic"><span class="slider"></span></label>
+      </div>
+      <div class="remote-row">
+        <button class="btn" id="btnCacheEngine" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="btnCacheEngine">Motoru İnternetten Önbelleğe Al</span>
+        </button>
+        <button class="btn" id="btnLoadLocalEngine" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="btnLoadLocalEngine">Yerel Motor JS Dosyası Yükle</span>
+        </button>
+        <input type="file" id="engineFileInput" accept=".js" hidden>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+      <div class="dev-hero">
+        <div class="dev-avatar">AK</div>
+        <div>
+          <div class="about-badge" data-i18n="aboutDevLabel">Geliştirici / Developer</div>
+          <h2 class="about-title">Arif Kılıç &amp; Google AI Studio</h2>
+          <p class="about-desc" data-i18n="aboutDesc">Scratch ve TurboWarp (1920×1080 Full HD dahil) projelerini yerelde ve çevrimiçi olarak tek dosya HTML5 oyunlarına dönüştürmek için geliştirilmiş ücretsiz stüdyo.</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="sec-title"><span data-i18n="aboutLinksTitle">Resmi Bağlantılar &amp; Sosyal Medya</span></div>
+
+      <div class="social-grid">
+        <a class="social-card" href="https://antrikotveguller.itch.io/" target="_blank" rel="noopener noreferrer">
+          <div class="social-badge itch">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 3.7C2.1 4.3 1.07 6.3 1.07 7.45v1.32c0 1.46 1.36 2.74 2.57 2.74 1.47 0 2.69-1.22 2.69-2.66 0 1.44 1.18 2.66 2.65 2.66 1.46 0 2.64-1.22 2.64-2.66 0 1.44 1.24 2.66 2.7 2.66 1.47 0 2.65-1.22 2.65-2.66 0 1.44 1.22 2.66 2.69 2.66 1.21 0 2.57-1.28 2.57-2.74V7.45c0-1.15-1.03-3.15-2.06-3.75-1.93-.21-5.6-.28-8.17-.28-2.57 0-6.24.07-8.17.28zm6.45 9.13c-.93 0-1.73-.44-2.25-1.09-.54.67-1.36 1.09-2.29 1.09-.56 0-1.08-.14-1.54-.38v7.15c0 .93.77 1.69 1.7 1.69h13.6c.93 0 1.7-.76 1.7-1.69v-7.15c-.46.24-.98.38-1.54.38-.93 0-1.75-.42-2.29-1.09-.52.65-1.32 1.09-2.25 1.09-.95 0-1.78-.45-2.3-1.13-.52.68-1.35 1.13-2.3 1.13zm-.47 2.27h2.15v1.96h1.48V15.1h2.15v2.92h-1.48v1.45h-2.82v-1.45H9.11V15.1z"/></svg>
+          </div>
+          <div>
+            <strong>itch.io</strong>
+            <span>antrikotveguller.itch.io</span>
+          </div>
+        </a>
+
+        <a class="social-card" href="https://www.instagram.com/antrikotveguller/" target="_blank" rel="noopener noreferrer">
+          <div class="social-badge ig">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <strong>Instagram</strong>
+            <span>@antrikotveguller</span>
+          </div>
+        </a>
+
+        <a class="social-card" href="https://www.youtube.com/@AntrikotVeGuller" target="_blank" rel="noopener noreferrer">
+          <div class="social-badge yt">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          </div>
+          <div>
+            <strong>YouTube</strong>
+            <span>@AntrikotVeGuller</span>
+          </div>
+        </a>
+
+        <a class="social-card" href="https://github.com/antrikotveguller" target="_blank" rel="noopener noreferrer">
+          <div class="social-badge gh">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+          </div>
+          <div>
+            <strong>GitHub</strong>
+            <span>github.com/antrikotveguller</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sticky-col">
+    <div class="card">
+      <div class="console-lcd-strip" aria-hidden="true">
+        <span>PREVIEW LCD</span>
+        <span>SANDBOX</span>
+        <span>◉</span>
+      </div>
+      <div class="browser-tab-mock">
+        <div class="win-dots"><i class="win-dot-red"></i><i class="win-dot-amber"></i><i class="win-dot-green"></i></div>
+        <div class="tab-pill">
+          <img id="mockTabFavicon" alt="">
+          <span id="mockTabTitle">Benim Scratch Oyunum</span>
+        </div>
+        <div class="preview-actions">
+          <button class="btn btn-sm btn-primary" id="btnLiveTest" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span data-i18n="btnLiveTest">Canlı Test Et</span>
+          </button>
+          <button class="btn btn-sm" id="btnFsTest" type="button" title="Tam Ekran Önizleme" aria-label="Tam Ekran Önizleme" data-i18n-title="fsTest">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          </button>
+          <button class="btn btn-sm" id="btnStopTest" type="button" title="Testi Durdur" aria-label="Testi Durdur" data-i18n-title="stopTest">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-box" id="previewBox">
+        <div class="preview-placeholder" id="previewPlaceholder">
+          <div class="ratio-badge" id="previewRatioBadge">480 × 360</div>
+          <h3 class="preview-heading" data-i18n="previewReadyTitle">Önizleme Alanı</h3>
+          <p class="preview-subtext" data-i18n="previewReadyDesc">Bir .sb3/.pmp projesi yükleyin ve "Canlı Test Et" butonuna basın.</p>
+        </div>
+        <iframe id="previewIframe" title="ScratchBox Live Preview" allowfullscreen sandbox="allow-scripts allow-pointer-lock allow-forms allow-modals"></iframe>
+      </div>
+
+      <div class="export-actions">
+        <div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="status-log">
+          <span id="statusLog" aria-live="polite"></span>
+          <span id="estSizeLog" class="est-size-log"></span>
+        </div>
+
+        <button class="btn btn-primary btn-export-offline" id="btnExportOffline" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="btnExportOffline">Tek Dosya Çevrimdışı HTML İndir (Standalone)</span>
+        </button>
+
+        <div class="grid-2 export-grid">
+          <button class="btn" id="btnExportCdn" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span data-i18n="btnExportCdn">Hafif CDN HTML</span>
+          </button>
+          <button class="btn" id="btnExportZip" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span data-i18n="btnExportZip">Web Paketi (.ZIP)</span>
+          </button>
+        </div>
+
+        <button class="btn" id="btnViewSource" type="button">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span data-i18n="btnViewSource">HTML Kaynak Kodunu Gör / Kopyala</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+</main>
+    <div class="console-off-screen" id="consoleOffScreen" aria-hidden="true"></div>
+    <div class="boot-overlay" id="bootOverlay" aria-live="polite" aria-hidden="true">
+      <div class="boot-flash" aria-hidden="true"></div>
+      <div class="boot-stage">
+        <div class="logo-wrap">
+          <img src="./icons/boot-logo.png" alt="ScratchBox">
+          <div class="logo-shine" aria-hidden="true"></div>
+        </div>
+        <div class="boot-loader" aria-hidden="true">
+          <div class="boot-loader-fill"></div>
+        </div>
+        <div class="boot-status" id="bootStatus">SİSTEM BAŞLATILIYOR...</div>
+      </div>
+      <div class="boot-credit" id="bootCredit">
+        <span id="bootDevPrefix">Geliştirici:</span> Arif Kılıç &amp; Google AI Studio
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="console-deck">
+      <button class="power-switch" id="btnPowerSwitch" type="button" aria-pressed="true" aria-label="GÜÇ: AÇIK" title="GÜÇ: AÇIK">
+        <span class="power-led-pip" aria-hidden="true"></span>
+        <svg class="ico power-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+      </button>
+      <div class="console-deck-info" aria-hidden="true">
+        <strong>MODEL SB-02</strong>
+        <span>SCRATCHBOX • SERİ NO 000002</span>
+      </div>
+      <div class="console-dpad" aria-hidden="true">
+        <span class="console-dpad-btn up">▲</span>
+        <span class="console-dpad-btn left">◀</span>
+        <span class="console-dpad-btn right">▶</span>
+        <span class="console-dpad-btn down">▼</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="studio-footer">
+  <div>
+    <span data-i18n="footerDev">Geliştirici:</span>
+    <strong class="footer-dev-name">Arif Kılıç &amp; Google AI Studio</strong>
+  </div>
+  <div class="footer-links">
+    <a class="footer-link" href="https://antrikotveguller.itch.io/" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-itch" viewBox="0 0 24 24" fill="currentColor"><path d="M3.13 3.7C2.1 4.3 1.07 6.3 1.07 7.45v1.32c0 1.46 1.36 2.74 2.57 2.74 1.47 0 2.69-1.22 2.69-2.66 0 1.44 1.18 2.66 2.65 2.66 1.46 0 2.64-1.22 2.64-2.66 0 1.44 1.24 2.66 2.7 2.66 1.47 0 2.65-1.22 2.65-2.66 0 1.44 1.22 2.66 2.69 2.66 1.21 0 2.57-1.28 2.57-2.74V7.45c0-1.15-1.03-3.15-2.06-3.75-1.93-.21-5.6-.28-8.17-.28-2.57 0-6.24.07-8.17.28zm6.45 9.13c-.93 0-1.73-.44-2.25-1.09-.54.67-1.36 1.09-2.29 1.09-.56 0-1.08-.14-1.54-.38v7.15c0 .93.77 1.69 1.7 1.69h13.6c.93 0 1.7-.76 1.7-1.69v-7.15c-.46.24-.98.38-1.54.38-.93 0-1.75-.42-2.29-1.09-.52.65-1.32 1.09-2.25 1.09-.95 0-1.78-.45-2.3-1.13-.52.68-1.35 1.13-2.3 1.13zm-.47 2.27h2.15v1.96h1.48V15.1h2.15v2.92h-1.48v1.45h-2.82v-1.45H9.11V15.1z"/></svg>
+      <span>itch.io</span>
+    </a>
+    <a class="footer-link" href="https://www.instagram.com/antrikotveguller/" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <span>Instagram</span>
+    </a>
+    <a class="footer-link" href="https://www.youtube.com/@AntrikotVeGuller" target="_blank" rel="noopener noreferrer">
+      <svg class="ico footer-ico-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      <span>YouTube</span>
+    </a>
+    <a class="footer-link" href="https://github.com/antrikotveguller" target="_blank" rel="noopener noreferrer">
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .3z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="codeModalTitle" data-i18n="modalCodeTitle">Üretilen HTML Kaynak Kodu</strong>
+      <div class="modal-actions">
+        <button class="btn btn-sm btn-primary" id="btnCopyCode" type="button" data-i18n="btnCopy">Kopyala</button>
+        <button class="btn btn-sm" id="btnCloseModal" type="button" aria-label="Close">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <textarea class="code-view" id="codeViewArea" readonly aria-label="Generated HTML Source"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="iosInstallModal" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+  <div class="modal modal-compact">
+    <div class="modal-head">
+      <strong id="iosInstallTitle" data-i18n="iosInstallTitle">iPhone / iPad’e Yükle</strong>
+      <div class="modal-actions">
+        <button class="btn btn-sm" id="btnCloseIosModal" type="button" data-i18n="btnClose">Kapat</button>
+      </div>
+    </div>
+    <div class="modal-body pwa-ios-body">
+      <p data-i18n="iosInstallStep1">1. Safari araç çubuğundaki Paylaş simgesine dokunun.</p>
+      <p data-i18n="iosInstallStep2">2. Aşağı kaydırıp "Ana Ekrana Ekle" seçeneğine dokunun.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cfgSecurityModal" role="dialog" aria-modal="true" aria-labelledby="cfgSecTitle">
+  <div class="modal modal-compact">
+    <div class="modal-head">
+      <strong id="cfgSecTitle" data-i18n="cfgSecTitle">Güvenlik Uyarısı: Riskli Ayarlar</strong>
+      <div class="modal-actions">
+        <button class="btn btn-sm" id="btnCfgSecCancel" type="button" aria-label="Close">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="modal-body pwa-ios-body">
+      <p data-i18n="cfgSecDesc">İçe aktarılan yapılandırma dosyası güvenlik açısından riskli ayarlar içeriyor. Yalnızca güvendiğiniz dosyalar için etkinleştirin:</p>
+      <ul class="cfg-sec-list" id="cfgSecRiskList">
+        <li id="cfgSecItemCustomJs" data-i18n="cfgSecRiskCustomJs" hidden>Özel JavaScript (customJs): Oluşturulan HTML içinde rastgele kod çalıştırabilir.</li>
+        <li id="cfgSecItemUnsandboxed" data-i18n="cfgSecRiskUnsandboxed" hidden>Korumasız Eklenti Modu (unsandboxed: true): Harici eklentilere tam sayfa erişimi verebilir.</li>
+      </ul>
+      <div class="cfg-sec-actions">
+        <button class="btn btn-primary" id="btnCfgSecSafe" type="button" data-i18n="cfgSecBtnSafe">Güvenli Varsayılanlarla Yükle</button>
+        <button class="btn" id="btnCfgSecAllow" type="button" data-i18n="cfgSecBtnAllow">Riskleri Kabul Et ve Yükle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="offline-banner" id="offlineBanner" role="status" aria-live="polite" hidden>
+  <span class="offline-dot" aria-hidden="true"></span>
+  <span data-i18n="offlineBannerText">Çevrimdışı Mod — Önbellekteki dosyalar kullanılıyor</span>
+</div>
+
+<div id="toast-wrap" aria-live="polite"></div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

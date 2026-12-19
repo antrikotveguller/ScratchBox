@@ -1,5 +1,5 @@
 /* __SW_CACHE_NAME_START__ */
-const CACHE_NAME = 'scratchbox-shell-v3';
+const CACHE_NAME = 'scratchbox-shell-v5';
 /* __SW_CACHE_NAME_END__ */
 const CACHE_PREFIX = 'scratchbox-';
 
